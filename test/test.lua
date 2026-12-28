@@ -283,6 +283,15 @@ function test:serializer()
 </root>]])
 end
 
+function test:serialize_omitted_children()
+	local doc = SLAXML:dom[[<r><k xmlns="die"/></r>]]
+	assertEqual(SLAXML:xml(doc,{omit={'die'}}), '<r/>')
+	assertEqual(SLAXML:xml(doc), '<r><k xmlns="die"/></r>')
+
+	local mixed = SLAXML:dom[[<r><k xmlns="die"/><keep/></r>]]
+	assertEqual(SLAXML:xml(mixed,{omit={'die'}}), '<r><keep/></r>')
+end
+
 function test:serialize_sorting()
 	local doc = SLAXML:dom(XML['state'],{stripWhitespace=true})
 
