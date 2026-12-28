@@ -100,12 +100,17 @@ function SLAXML:xml(n,opts)
 			end
 			result = result..table.concat(attrs,'')
 		end
-		result = result .. (n.kids and n.kids[1] and '>' or '/>')
-		table.insert(out, result)
-		if n.kids and n.kids[1] then
+		local opening = #out+1
+		out[opening] = result
+		if n.kids then
 			for _,kid in ipairs(n.kids) do
 				if ser[kid.type] then ser[kid.type](kid,depth+1) end
 			end
+		end
+		if #out == opening then
+			out[opening] = result..'/>'
+		else
+			out[opening] = result..'>'
 			table.insert(out, indent..'</'..name..'>')
 		end
 	end
